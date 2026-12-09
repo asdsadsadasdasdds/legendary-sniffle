@@ -1,0 +1,10 @@
+/* Shared product-card styles (used by the Gaming, Consoles and Digital Gift Cards pages) */
+.tile { position: relative; overflow: hidden; }
+.tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 10px; background: #fff; }
+.tile.has-img { background: #fff; border-color: #cfd8e3; }
+.tile .ph { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+.tile .ph svg { width: 52%; height: auto; }
+.tile .ph small { font-size: .9rem; font-weight: 600; letter-spacing: .5px; opacity: .9; }
+.tile.has-img .ph { display: none; }
+.card .name { font-weight: 600; line-height: 1.25; min-height: 2.5em; }
+.meta s { color: #777; font-weight: 400; font-size: .9rem; }

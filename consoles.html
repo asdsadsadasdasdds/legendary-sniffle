@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consoles | Game Studios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#222; --link:#3f7a8a; --bg:#f1f6fc; --blue:#1e88ff; --blue-dark:#0a5fd6; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Barlow", Arial, sans-serif; color: var(--ink); min-height: 100vh;
+    background:
+      linear-gradient(135deg, var(--blue) 0 90px, transparent 90px) top left / 260px 260px no-repeat,
+      linear-gradient(315deg, var(--blue) 0 110px, var(--blue-dark) 110px 160px, transparent 160px) bottom right / 300px 300px no-repeat,
+      linear-gradient(180deg, #fff, var(--bg));
+  }
+
+  /* ---------- Shared header + nav ---------- */
+  header { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:14px 40px; border-bottom:1.5px solid #111; }
+  .logo { font-family:"Barlow Condensed",Impact,sans-serif; font-style:italic; font-weight:800; font-size:2rem; line-height:.9; letter-spacing:1px; color:#111; text-decoration:none; display:flex; align-items:center; gap:10px; }
+  .logo small { display:block; font-size:.5rem; letter-spacing:7px; font-family:"Barlow",sans-serif; font-style:normal; }
+  .logo svg { width:52px; height:52px; }
+  .search { flex:0 1 390px; display:flex; align-items:center; border:2.5px solid #333; border-radius:40px; background:#fff; padding:4px 8px 4px 16px; }
+  .search input { flex:1; border:0; outline:0; background:none; font:1.3rem "Barlow",sans-serif; min-width:0; }
+  .search:focus-within { box-shadow:0 0 0 3px rgba(30,136,255,.4); }
+  .icon-btn { background:none; border:0; cursor:pointer; padding:4px; color:#333; display:grid; place-items:center; }
+  .icon-btn svg { width:38px; height:38px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .icon-btn:hover { color:var(--blue-dark); }
+  .icon-btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
+  .actions { display:flex; gap:10px; align-items:center; }
+  .basket { position:relative; }
+  .basket b { position:absolute; top:-2px; right:-4px; background:var(--blue-dark); color:#fff; font-size:.7rem; border-radius:10px; padding:1px 6px; }
+  nav.main { display:flex; justify-content:center; flex-wrap:wrap; gap:14px 36px; padding:16px 20px 8px; }
+  nav.main a { color:var(--link); font-weight:700; font-size:1.15rem; }
+  nav.main a:hover, nav.main a[aria-current] { color:var(--blue-dark); }
+
+  /* ---------- Consoles page ---------- */
+  .wrap { max-width: 1300px; margin: 0 auto; padding: 16px 40px 56px; }
+  .title { display:inline-block; background:#fff; border:2px solid #111; padding:10px 48px; font-size:1.6rem; font-weight:600; margin-bottom: 40px; }
+
+  .layout { display: grid; grid-template-columns: 170px 1fr; gap: 36px; align-items: start; }
+  .sort { border-top: 2px solid #111; border-right: 2px solid #111; padding: 16px 14px 14px 18px; }
+  .sort h2 { font-size: 1rem; margin-bottom: 14px; }
+  .sort label { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 12px; cursor: pointer; line-height: 1.25; }
+  .sort input { margin-top: 3px; accent-color: var(--blue-dark); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 40px 36px; }
+  .card { display: flex; flex-direction: column; gap: 8px; }
+  .tile {
+    aspect-ratio: .92; background: var(--c); color: #fff; display: grid; place-items: center;
+    text-align: center; padding: 14px; font-size: 1.35rem; text-decoration: none;
+    border: 2px solid #fff; transition: transform .15s;
+  }
+  .tile:hover { transform: translateY(-4px); }
+  .meta { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .meta span { color: #555; font-size: .9rem; }
+  .meta b { font-size: 1.1rem; }
+  .add { background: var(--blue-dark); color: #fff; border: 0; border-radius: 30px; padding: 8px; font: 700 .95rem "Barlow", sans-serif; cursor: pointer; }
+  .add:hover { background: #111; }
+  .empty { grid-column: 1 / -1; padding: 40px 0; font-size: 1.1rem; }
+
+  @media (max-width: 800px) {
+    header { flex-wrap: wrap; padding: 12px 16px; }
+    .search { order: 3; flex-basis: 100%; }
+    .wrap { padding: 16px; }
+    .layout { grid-template-columns: 1fr; }
+    .sort { border-right: 0; border-bottom: 2px solid #111; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+
+<header>
+  <a class="logo" href="index.html" aria-label="Game Studios home">
+    <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M8 30a22 22 0 1 1 6 15" fill="none" stroke="#111" stroke-width="7"/><rect x="18" y="22" width="26" height="16" rx="8" fill="#111"/><path d="M24 27v6M21 30h6" stroke="#fff" stroke-width="2"/><circle cx="36" cy="28" r="1.8" fill="#4caf50"/><circle cx="39" cy="31" r="1.8" fill="#e53935"/></svg>
+    <span>GAME<small>STUDIOS</small></span>
+  </a>
+  <form class="search" role="search" onsubmit="event.preventDefault()">
+    <input type="search" id="q" placeholder="Search" aria-label="Search consoles">
+    <button class="icon-btn" aria-label="Search"><svg viewBox="0 0 40 40"><circle cx="18" cy="18" r="11"/><path d="M26 26l10 10"/></svg></button>
+  </form>
+  <div class="actions">
+    <button class="icon-btn" aria-label="Find a store"><svg viewBox="0 0 40 40"><path d="M20 35S8 23 8 16a12 12 0 0 1 24 0c0 7-12 19-12 19z"/><circle cx="20" cy="16" r="4"/></svg></button>
+    <button class="icon-btn" aria-label="Sign in"><svg viewBox="0 0 40 40"><path d="M6 20h18M17 12l8 8-8 8"/><path d="M24 6h8a2 2 0 0 1 2 2v24a2 2 0 0 1-2 2h-8"/></svg></button>
+    <button class="icon-btn" aria-label="Wishlist"><svg viewBox="0 0 40 40"><path d="M8 5h24v28l-4 2-4-2-4 2-4-2-4 2-4-2z"/><path d="M20 13c-2-3-6-1-4 2l4 4 4-4c2-3-2-5-4-2zM14 25h3M14 30h3M21 25h6M21 30h6"/></svg></button>
+    <a class="icon-btn basket" href="basket.html" aria-label="Basket"><svg viewBox="0 0 40 40"><path d="M4 16h32l-4 18H8z"/><path d="M12 16l6-10M28 16l-6-10M14 22v6M20 22v6M26 22v6"/></svg><b id="count">0</b></a>
+  </div>
+</header>
+
+<nav class="main" aria-label="Main">
+  <a href="gaming.html">Games</a><a href="consoles.html">Consoles</a><a href="tech.html">Tech</a><a href="digital.html">Digital Gift Cards</a>
+  <a href="pc.html">PC Gaming</a><a href="explore.html">Explore</a><a href="toys.html">Toys &amp; Games</a>
+</nav>
+
+<div class="wrap">
+  <h1 class="title">Consoles</h1>
+
+  <div class="layout">
+    <aside class="sort">
+      <h2>Sort by</h2>
+      <label><input type="radio" name="sort" value="price-desc"> Price (High to Low)</label>
+      <label><input type="radio" name="sort" value="price-asc"> Price (Low to High)</label>
+      <label><input type="radio" name="sort" value="brand-asc"> Brand (A to Z)</label>
+      <label><input type="radio" name="sort" value="brand-desc"> Brand (Z to A)</label>
+    </aside>
+    <section class="grid" id="grid" aria-live="polite"></section>
+  </div>
+</div>
+
+<script src="products.js"></script>
+<script>
+  const CONSOLES = Shop.products.filter(p => p.cat === "consoles");
+
+  const state = { sort: "", q: "" };
+  const grid = document.getElementById("grid");
+  const gbp = n => "£" + n.toFixed(2);
+
+  function render() {
+    const list = CONSOLES.filter(p => !state.q || (p.name + " " + p.brand).toLowerCase().includes(state.q));
+    const sorts = {
+      "price-desc": (a, b) => b.price - a.price,
+      "price-asc":  (a, b) => a.price - b.price,
+      "brand-asc":  (a, b) => a.brand.localeCompare(b.brand),
+      "brand-desc": (a, b) => b.brand.localeCompare(a.brand)
+    };
+    if (sorts[state.sort]) list.sort(sorts[state.sort]);
+
+    grid.innerHTML = list.length ? list.map(Shop.card).join("") : '<p class="empty">No consoles match your search.</p>';
+  }
+
+  document.querySelectorAll('input[name="sort"]').forEach(r => r.onchange = () => { state.sort = r.value; render(); });
+  document.getElementById("q").oninput = e => { state.q = e.target.value.trim().toLowerCase(); render(); };
+
+  // Add to basket (storage lives in basket.js)
+  grid.addEventListener("click", e => {
+    const btn = e.target.closest(".add");
+    if (!btn) return;
+    const p = Shop.byId(btn.dataset.id);
+    Basket.add({ id: p.id, name: p.name, brand: p.brand, price: p.price, img: Shop.img(p) });
+    btn.textContent = "Added ✓";
+    setTimeout(() => { btn.textContent = "Add to basket"; }, 900);
+  });
+
+  render();
+</script>
+<script src="basket.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>

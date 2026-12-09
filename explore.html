@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore | Game Studios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#222; --link:#3f7a8a; --bg:#f1f6fc; --blue:#1e88ff; --blue-dark:#0a5fd6; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Barlow", Arial, sans-serif; color: var(--ink); min-height: 100vh;
+    background:
+      linear-gradient(135deg, var(--blue) 0 90px, transparent 90px) top left / 260px 260px no-repeat,
+      linear-gradient(315deg, var(--blue) 0 110px, var(--blue-dark) 110px 160px, transparent 160px) bottom right / 300px 300px no-repeat,
+      linear-gradient(180deg, #fff, var(--bg));
+  }
+
+  /* ---------- Shared header + nav ---------- */
+  header { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:14px 40px; border-bottom:1.5px solid #111; }
+  .logo { font-family:"Barlow Condensed",Impact,sans-serif; font-style:italic; font-weight:800; font-size:2rem; line-height:.9; letter-spacing:1px; color:#111; text-decoration:none; display:flex; align-items:center; gap:10px; }
+  .logo small { display:block; font-size:.5rem; letter-spacing:7px; font-family:"Barlow",sans-serif; font-style:normal; }
+  .logo svg { width:52px; height:52px; }
+  .search { flex:0 1 390px; display:flex; align-items:center; border:2.5px solid #333; border-radius:40px; background:#fff; padding:4px 8px 4px 16px; }
+  .search input { flex:1; border:0; outline:0; background:none; font:1.3rem "Barlow",sans-serif; min-width:0; }
+  .search:focus-within { box-shadow:0 0 0 3px rgba(30,136,255,.4); }
+  .icon-btn { background:none; border:0; cursor:pointer; padding:4px; color:#333; display:grid; place-items:center; }
+  .icon-btn svg { width:38px; height:38px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .icon-btn:hover { color:var(--blue-dark); }
+  .icon-btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
+  .actions { display:flex; gap:10px; align-items:center; }
+  .basket { position:relative; }
+  .basket b { position:absolute; top:-2px; right:-4px; background:var(--blue-dark); color:#fff; font-size:.7rem; border-radius:10px; padding:1px 6px; }
+  nav.main { display:flex; justify-content:center; flex-wrap:wrap; gap:14px 36px; padding:16px 20px 8px; }
+  nav.main a { color:var(--link); font-weight:700; font-size:1.15rem; }
+  nav.main a:hover, nav.main a[aria-current] { color:var(--blue-dark); }
+
+  /* ---------- Explore page ---------- */
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 40px 64px; }
+
+  .hero {
+    position: relative; min-height: 300px; display: grid; place-content: center; text-align: center; gap: 10px;
+    padding: 32px 24px; color: #fff; border: 2px solid #111; margin-bottom: 22px;
+    background: linear-gradient(135deg, #1e3c72, #2a9df4 60%, #6a3fd6);
+  }
+  .hero .tag { font-size: .85rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; opacity: .9; }
+  .hero h1 { font: italic 800 clamp(2rem, 5vw, 3.6rem) "Barlow Condensed", Impact, sans-serif; line-height: 1; }
+  .hero p { font-size: 1.1rem; }
+  .btn { justify-self: center; display: inline-block; background: #fff; color: #111; font-weight: 700; padding: 10px 28px; border-radius: 30px; text-decoration: none; margin-top: 6px; }
+  .btn:hover { background: #111; color: #fff; }
+
+  h2 { font-size: 1.3rem; margin: 40px 0 20px; text-align: center; }
+  .series { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+  .tile {
+    min-height: 190px; display: grid; place-content: center; text-align: center; gap: 6px; padding: 16px;
+    background: #fff; border: 2px solid #111; color: var(--ink); text-decoration: none;
+    font-size: 1.4rem; transition: transform .15s, box-shadow .15s;
+  }
+  .tile small { font-size: .95rem; color: var(--blue-dark); font-weight: 600; }
+  .tile:hover { transform: translateY(-4px); box-shadow: 5px 5px 0 var(--blue); }
+
+  .hero.has-img { background: linear-gradient(rgba(0,0,0,.48), rgba(0,0,0,.48)), var(--img) center/cover no-repeat, #1e3c72; }
+  .tile.has-img { background: linear-gradient(rgba(0,0,0,.4), rgba(0,0,0,.4)), var(--img) center/cover no-repeat, #fff; color: #fff; }
+  .tile.has-img small { color: #fff; }
+
+  @media (max-width: 800px) {
+    header { flex-wrap: wrap; padding: 12px 16px; }
+    .search { order: 3; flex-basis: 100%; }
+    .wrap { padding: 16px; }
+    .series { grid-template-columns: 1fr; gap: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="index.html" aria-label="Game Studios home">
+    <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M8 30a22 22 0 1 1 6 15" fill="none" stroke="#111" stroke-width="7"/><rect x="18" y="22" width="26" height="16" rx="8" fill="#111"/><path d="M24 27v6M21 30h6" stroke="#fff" stroke-width="2"/><circle cx="36" cy="28" r="1.8" fill="#4caf50"/><circle cx="39" cy="31" r="1.8" fill="#e53935"/></svg>
+    <span>GAME<small>STUDIOS</small></span>
+  </a>
+  <form class="search" role="search" action="gaming.html" method="get">
+    <input type="search" name="q" placeholder="Search" aria-label="Search the store">
+    <button class="icon-btn" aria-label="Search"><svg viewBox="0 0 40 40"><circle cx="18" cy="18" r="11"/><path d="M26 26l10 10"/></svg></button>
+  </form>
+  <div class="actions">
+    <button class="icon-btn" aria-label="Find a store"><svg viewBox="0 0 40 40"><path d="M20 35S8 23 8 16a12 12 0 0 1 24 0c0 7-12 19-12 19z"/><circle cx="20" cy="16" r="4"/></svg></button>
+    <button class="icon-btn" aria-label="Sign in"><svg viewBox="0 0 40 40"><path d="M6 20h18M17 12l8 8-8 8"/><path d="M24 6h8a2 2 0 0 1 2 2v24a2 2 0 0 1-2 2h-8"/></svg></button>
+    <button class="icon-btn" aria-label="Wishlist"><svg viewBox="0 0 40 40"><path d="M8 5h24v28l-4 2-4-2-4 2-4-2-4 2-4-2z"/><path d="M20 13c-2-3-6-1-4 2l4 4 4-4c2-3-2-5-4-2zM14 25h3M14 30h3M21 25h6M21 30h6"/></svg></button>
+    <a class="icon-btn basket" href="basket.html" aria-label="Basket"><svg viewBox="0 0 40 40"><path d="M4 16h32l-4 18H8z"/><path d="M12 16l6-10M28 16l-6-10M14 22v6M20 22v6M26 22v6"/></svg><b id="count">0</b></a>
+  </div>
+</header>
+
+<nav class="main" aria-label="Main">
+  <a href="gaming.html">Games</a><a href="consoles.html">Consoles</a><a href="tech.html">Tech</a><a href="digital.html">Digital Gift Cards</a>
+  <a href="pc.html">PC Gaming</a><a href="explore.html">Explore</a><a href="toys.html">Toys &amp; Games</a>
+</nav>
+
+<main class="wrap">
+  <section class="hero" aria-label="Grand Theft Auto VI feature" data-product="gta-vi-ps5">
+    <span class="tag">Coming soon</span>
+    <h1>Grand Theft Auto VI</h1>
+    <p>Coming to PS5 and Xbox Series X|S.</p>
+    <a class="btn" href="gaming.html?q=grand%20theft%20auto">Explore the game</a>
+  </section>
+
+  <section class="hero" aria-label="The Legend of Zelda feature" data-img="https://cdn.mos.cms.futurecdn.net/YLDpAusVDaCQGauHQiRZ44-1920-80.jpg">
+    <span class="tag">Enter the kingdom</span>
+    <h1>The Legend of Zelda</h1>
+    <p>Discover the world of Hyrule.</p>
+    <a class="btn" href="gaming.html?q=zelda">Explore Zelda</a>
+  </section>
+
+  <section class="hero" aria-label="Forza Horizon feature" data-img="https://xboxwire.thesourcemediaassets.com/sites/8/2026/01/FH6_Evergreen_KeyArt_Branded-Horizontal_3840x2160-b1d85e76b095948dcc66-1900x1080.jpg">
+    <span class="tag">Take the wheel</span>
+    <h1>Forza Horizon</h1>
+    <p>Discover the latest Forza Horizon games.</p>
+    <a class="btn" href="gaming.html?q=forza">Explore Forza</a>
+  </section>
+
+  <h2>Explore Game Series</h2>
+  <section class="series" aria-label="Game series">
+    <a class="tile" href="gaming.html?q=zelda" data-product="zelda-ocarina-of-time">The Legend of Zelda<small>Shop the series</small></a>
+    <a class="tile" href="gaming.html?q=mario%20kart" data-product="mario-kart-world">Mario Kart World<small>Shop the series</small></a>
+    <a class="tile" href="gaming.html?q=forza" data-product="forza-horizon-6">Forza Horizon<small>Shop the series</small></a>
+  </section>
+</main>
+
+<script src="products.js"></script>
+<script>
+  // Use a photo for the banner and series tiles when the image file exists
+  document.querySelectorAll("[data-img], [data-product]").forEach(el => {
+    const p = el.dataset.product ? Shop.byId(el.dataset.product) : null;
+    const src = p ? Shop.img(p) : el.dataset.img;
+    if (!src) return;
+    const im = new Image();
+    im.onload = () => { el.style.setProperty("--img", "url(" + src + ")"); el.classList.add("has-img"); };
+    im.src = src;
+  });
+</script>
+<script src="basket.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>
